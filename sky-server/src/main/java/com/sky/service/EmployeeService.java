@@ -18,4 +18,10 @@ public interface EmployeeService {
     void postEmp(EmployeeDTO employeeDTO);
 
     PageResult getEmpPage(EmployeePageQueryDTO empDTO);
+
+    void status(Integer status, Integer id);
+
+    Employee getgetEmpById(Integer id);
+
+    void upDateEmp(EmployeeDTO employeeService);
 }

@@ -5,6 +5,7 @@ import com.github.pagehelper.PageHelper;
 import com.sky.constant.MessageConstant;
 import com.sky.constant.PasswordConstant;
 import com.sky.constant.StatusConstant;
+import com.sky.context.BaseContext;
 import com.sky.dto.EmployeeDTO;
 import com.sky.dto.EmployeeLoginDTO;
 import com.sky.dto.EmployeePageQueryDTO;
@@ -75,11 +76,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         BeanUtils.copyProperties(employeeDTO, employee);
         employee.setPassword(DigestUtils.md5DigestAsHex(PasswordConstant.DEFAULT_PASSWORD.getBytes()));
         employee.setStatus(StatusConstant.ENABLE);
-        employee.setCreateTime(LocalDateTime.now());
-        employee.setUpdateTime(LocalDateTime.now());
-        //TODO : 后续需要根据登录用户设置create_user和update_user
-        employee.setCreateUser(100L);
-        employee.setUpdateUser(100L);
+
 
         employeeMapper.postEmp(employee);
     }
@@ -87,6 +84,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public PageResult getEmpPage(EmployeePageQueryDTO empDTO) {
         PageHelper.startPage(empDTO.getPage(), empDTO.getPageSize());
+
         List<Employee> list = employeeMapper.getEmpPage(empDTO.getName());
 
         Page<Employee> page=(Page<Employee>)list;
@@ -97,6 +95,30 @@ public class EmployeeServiceImpl implements EmployeeService {
 
 
         return pageResult;
+
+    }
+
+    @Override
+    public void status(Integer status, Integer id) {
+        Employee build = new Employee().builder().id(id.longValue()).status(status).build();
+        employeeMapper.upDateEmp(build);
+    }
+
+    @Override
+    public Employee getgetEmpById(Integer id) {
+        Employee e = employeeMapper.getgetEmpById(id);
+        return e;
+
+
+    }
+
+    @Override
+    public void upDateEmp(EmployeeDTO employeeDTO) {
+
+        Employee employee = new Employee();
+        BeanUtils.copyProperties(employeeDTO, employee);
+        employeeMapper.upDateEmp(employee);
+
 
     }
 

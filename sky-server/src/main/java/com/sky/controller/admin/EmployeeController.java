@@ -51,7 +51,7 @@ public class EmployeeController {
         Employee employee = employeeService.login(employeeLoginDTO);
 
         //登录成功后，生成jwt令牌
-        Map<String, Object> claims = new HashMap<>();
+        Map<String, Object> claims = new HashMap<String, Object>();
         claims.put(JwtClaimsConstant.EMP_ID, employee.getId());
         String token = JwtUtil.createJWT(
                 jwtProperties.getAdminSecretKey(),
@@ -90,6 +90,7 @@ public class EmployeeController {
     }
 
     @GetMapping("/page")
+    @ApiOperation(value = "分页查询员工")
     public Result<PageResult> getEmpPage(EmployeePageQueryDTO empDTO) {
         log.info("分页查询员工：{}", empDTO);
         System.out.println(empDTO);
@@ -97,6 +98,29 @@ public class EmployeeController {
         return Result.success(page);
     }
 
+    @PostMapping("/status/{status}")
+    @ApiOperation("修改员工状态")
+    public Result<String> status(@PathVariable Integer status ,Integer id) {
+        employeeService.status(status,id);
+        return Result.success();
 
+    }
+
+    @GetMapping("/{id}")
+    public Result<Employee> getEmpById(@PathVariable Integer id) {
+        Employee e = employeeService.getgetEmpById(id);
+
+        return Result.success(e);
+
+    }
+
+
+    @PutMapping()
+    public Result<String> upDateEmp(@RequestBody EmployeeDTO employeeDTO) {
+
+        employeeService.upDateEmp(employeeDTO);
+
+        return Result.success();
+    }
 
 }

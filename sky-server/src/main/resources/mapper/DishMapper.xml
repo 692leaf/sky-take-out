@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.DishMapper">
+
+
+    <insert id="postDish" keyProperty="id">
+
+        insert into dish
+        (name, category_id, price, image, description, create_time, update_time, create_user,
+         update_user, status)
+        values (#{name}, #{categoryId}, #{price}, #{image}, #{description}, #{createTime}, #{updateTime}, #{createUser},
+                #{updateUser}, #{status})
+
+    </insert>
+    <update id="updateDish">
+        update dish
+        <set>
+            <if test="name!= null and name!=''">
+                name = #{name},
+            </if>
+            <if test="categoryId!=null">
+                category_id = #{categoryId},
+            </if>
+            <if test="price!=null">
+                price = #{price},
+            </if>
+            <if test="image!=null and image!=''">
+                image = #{image},
+            </if>
+            <if test="description!=null and description!=''">
+                description = #{description},
+            </if>
+            <if test="status!=null">
+                status = #{status},
+            </if>
+            <if test="createTime!=null">
+                create_time = #{createTime},
+            </if>
+            <if test="updateTime!=null">
+                update_time = #{updateTime},
+            </if>
+            <if test="createUser!=null">
+                create_user = #{createUser},
+            </if>
+            <if test="updateUser!=null">
+                update_user = #{updateUser},
+            </if>
+
+        </set>
+        where id = #{id}
+
+    </update>
+    <delete id="deleteDishById">
+        delete from dish as di
+        <where>
+            di.id in
+            <foreach collection="ids" item="id" open="(" separator="," close=")">
+                #{id}
+            </foreach>
+
+
+        </where>
+
+
+    </delete>
+    <select id="getDishSize" resultType="com.sky.vo.DishVO">
+        select di.*,ca.name as categoryName
+        from dish as di
+        left join category as ca on di.category_id = ca.id
+        <where>
+            <if test="name!=null and name!=''">
+                and di.name like concat("%",#{name},#"%")
+            </if>
+            <if test="categoryId!=null ">
+                and di.category_id = #{categoryId}
+            </if>
+            <if test="status!=null ">
+                and di.status = #{status}
+            </if>
+        </where>
+        order by di.create_time desc
+
+
+    </select>
+</mapper>
