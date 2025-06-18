@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<mapper namespace="com.sky.mapper.ShoppingMapper">
+
+    <insert id="addShoppingCart">
+        select *
+        from
+            shopping_cart
+        <where>
+            <if test="id !=null ">
+                id=#{id}
+            </if>
+        </where>
+    </insert>
+
+
+    <update id="upCart">
+        update
+        shopping_cart
+        <set>
+            <if test="name!=null and name!=''">
+                name = #{name},
+            </if>
+            <if test="dishId!=null ">
+                dish_id=#{dishId},
+            </if>
+            <if test="setmealId!=null ">
+                setmeal_id = #{setmealId},
+            </if>
+            <if test="dishFlavor!=null and dishFlavor!=''">
+                dish_flavor = #{dishFlavor},
+            </if>
+            <if test="number!=null">
+                number =#{number},
+            </if>
+            <if test="amount!=null">
+                amount =#{amount},
+            </if>
+            <if test="image!=null and image!=''">
+                image= #{image},
+            </if>
+            <if test="createTime!=null">
+                create_time = #{createTime},
+            </if>
+        </set>
+        where
+            id = #{id}
+    </update>
+    <delete id="sub">
+        delete
+        from    shopping_cart as sc
+        <where>
+            <if test="dishId!=null">
+                dish_id = #{dishId}
+            </if>
+            <if test="setmealId!=null">
+                setmeal_id = #{setmealId}
+            </if>
+
+        </where>
+
+    </delete>
+
+    <select id="getCart" resultType="com.sky.entity.ShoppingCart">
+        select
+        sc.*
+        from
+        shopping_cart as sc
+        <where>
+            <if test="dishId!=null ">
+                dish_id = #{dishId}
+            </if>
+            <if test="setmealId!=null ">
+                and setmeal_id = #{setmealId}
+            </if>
+            <if test="dishFlavor!=null and dishFlavor!=''">
+                 and dish_flavor = #{dishFlavor}
+            </if>
+        </where>
+    </select>
+
+
+</mapper>

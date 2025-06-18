@@ -33,6 +33,7 @@ public class DishController {
 
     @PostMapping
     @ApiOperation(value = "新增菜品")
+
     public Result<String> postDish(@RequestBody DishDTO dish) {
         dishService.postDish(dish);
         return Result.success();

@@ -35,6 +35,6 @@ public interface CategoryMapper {
     @Delete("delete from category where id = #{id}")
     void deleteById(Integer id);
 
-    @Select("select * from category where type = #{type}")
+    @Select("select * from category  ")
     List<Category> list(Integer type);
 }

@@ -67,7 +67,7 @@ public class CategoryController {
     }
 
     @GetMapping("/list")
-    public Result list(Integer type){
+    public Result<List<Category>> list(Integer type){
             List<Category> list = categoryService.list(type);
 
         return Result.success(list);

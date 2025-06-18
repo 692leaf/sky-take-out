@@ -2,6 +2,7 @@ package com.sky.service.impl;
 
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
+import com.sky.constant.CacheConstant;
 import com.sky.constant.MessageConstant;
 import com.sky.constant.StatusConstant;
 import com.sky.dto.DishDTO;
@@ -17,6 +18,9 @@ import com.sky.service.DishService;
 import com.sky.vo.DishVO;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,7 +45,8 @@ public class DishServiceImpl implements DishService {
     private SetmealDishMapper setmealDishMapper;
 
     @Override
-    @Transactional()
+    @Transactional
+    @CachePut(cacheNames = CacheConstant.NAME_FISH_KEY, key = "#dishDTO.id")
     public void postDish(DishDTO dishDTO) {
 
         Dish dish = new Dish();
@@ -53,13 +58,9 @@ public class DishServiceImpl implements DishService {
         if(flavors!=null && flavors.size()>0){
             dishFlavorMapper.postDishFlavors(id,flavors);
         }
-
-
-
-
     }
-
     @Override
+    @Cacheable(cacheNames = CacheConstant.NAME_FISH_KEY, key = "#query.id")
     public PageResult getDishSize(DishPageQueryDTO query) {
         PageHelper.startPage(query.getPage(),query.getPageSize());
         Page<DishVO> dishes = dishMapper.getDishSize(query);
@@ -67,6 +68,8 @@ public class DishServiceImpl implements DishService {
     }
 
     @Override
+
+    @Cacheable(cacheNames = CacheConstant.NAME_FISH_KEY, key = "#id")
     public DishVO getDishById(Integer id) {
 
         DishVO dc = dishMapper.getDishById(id);
@@ -77,6 +80,7 @@ public class DishServiceImpl implements DishService {
     }
 
     @Override
+    @CacheEvict(cacheNames = CacheConstant.NAME_FISH_KEY, allEntries = true)
     public void deleteDishById(List<Integer> ids) {
         //判断是否有菜品在售
         for (Integer id : ids) {
@@ -102,6 +106,7 @@ public class DishServiceImpl implements DishService {
     @Override
 
     @Transactional()
+    @CachePut(cacheNames = CacheConstant.NAME_FISH_KEY,key = "dishDto.id")
     public void updateDish(DishDTO dishDto) {
 
         Dish dish = new Dish();
@@ -118,6 +123,7 @@ public class DishServiceImpl implements DishService {
     }
 
     @Override
+    @CachePut(cacheNames = CacheConstant.NAME_FISH_KEY,key = "dishDto.id")
     public void updateStatus(Integer id , Integer  status) {
         dishMapper.updateStatus(id,status);
     }
@@ -126,8 +132,15 @@ public class DishServiceImpl implements DishService {
     public List<DishVO> getDishByIds(Integer categoryId) {
 
         List<DishVO> list = dishMapper.getDishByIds(categoryId);
+
         return list;
 
+    }
+
+    @Override
+    public List<DishVO> getDishByCategoryId(Integer categoryId) {
+        List<DishVO> list = dishMapper.getDishByCategoryId(categoryId);
+        return list;
     }
 
 

@@ -11,4 +11,11 @@ sky:
     accessKeyId: LTAI5t5rvZfHiyRt6y8UcK9n
     accessKeySecret: sCXvQzutnzhdkiFuEi5bvkJIs0ZgK2
     bucketName: gezijian-hello-oss
-
+  redis:
+    host: localhost
+    port: 6379
+    password: 123456
+    database: 0
+  wechat:
+    appid: wxa85313c5cdb44599
+    secret: 387777f1807328d2c2b78ef0d7fe8d9b

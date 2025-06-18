@@ -83,4 +83,26 @@
 
 
     </select>
+    
+    <resultMap id="setDishMap" type="com.sky.vo.DishVO" autoMapping="true">
+        <result column="id" property="id"/>
+        <collection property="flavors" ofType="DishFlavor" >
+            <result column="dfid" property="id"/>
+            <result column="dfdish_id" property="dishId"/>
+            <result column="dfname" property="name"/>
+            <result column="dfvalue" property="value"/>
+        </collection>
+    </resultMap>
+    <select id="getDishByCategoryId" resultMap="setDishMap" >
+        select
+        di.*,
+        df.id as dfid,
+        df.dish_id as dfdish_id,
+        df.name as dfname,
+        df.value as dfvalue
+        from dish as di
+        left join dish_flavor as df on di.id = df.dish_id
+        where
+        di.category_id = #{categoryId}
+    </select>
 </mapper>

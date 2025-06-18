@@ -45,4 +45,12 @@ public interface DishMapper {
 
     @Select("select * from dish where category_id = #{categoryId}")
     List<DishVO> getDishByIds(Integer categoryId);
+
+    List<DishVO> getDishByCategoryId(Integer categoryId);
+
+
+
+
+
+
 }

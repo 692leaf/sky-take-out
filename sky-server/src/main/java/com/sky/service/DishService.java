@@ -26,4 +26,6 @@ public interface DishService {
     void updateStatus(Integer id , Integer   status);
 
     List<DishVO> getDishByIds(Integer categoryId);
+
+    List<DishVO> getDishByCategoryId(Integer categoryId);
 }
